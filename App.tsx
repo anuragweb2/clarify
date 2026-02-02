@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Feather, Eraser, AlertCircle, Wand2, ChevronDown } from 'lucide-react';
+import { Eraser, AlertCircle, Wand2, ChevronDown } from 'lucide-react';
 import { correctText } from './services/geminiService';
 import { AppStatus, CorrectionResult, Tone } from './types';
 import { config } from './config';
@@ -7,6 +7,18 @@ import Button from './components/Button';
 import ResultCard from './components/ResultCard';
 
 const TONES: Tone[] = ['Professional', 'Casual', 'Concise', 'Friendly'];
+
+// Custom Feather Logo Component to match the user's image (curved, filled feather)
+const FeatherLogo = ({ className }: { className?: string }) => (
+  <svg 
+    viewBox="0 0 24 24" 
+    fill="currentColor" 
+    className={className}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+     <path d="M20.2 3.8c-1.2-1.2-3.6-1.7-6.5-1.2-2.8 0.5-5.3 2.5-6.6 4.9-1.9 3.4-2 7.2-0.4 10.4l-3.3 3.3c-0.4 0.4-0.4 1 0 1.4 0.2 0.2 0.5 0.3 0.7 0.3s0.5-0.1 0.7-0.3l3.3-3.3c3.2 1.6 7 1.5 10.4-0.4 2.4-1.3 4.4-3.8 4.9-6.6 0.5-2.9 0-5.3-1.2-6.5zM15.5 12.5c-0.6 0.6-2.5 0.5-2.5 0.5s0-1.9 0.5-2.5 2.5-1 2.5-1S16.1 11.9 15.5 12.5z" />
+  </svg>
+);
 
 const App: React.FC = () => {
   const [inputText, setInputText] = useState('');
@@ -83,9 +95,8 @@ const App: React.FC = () => {
       <header className="relative z-10 w-full pt-6 pb-4">
         <div className="max-w-5xl mx-auto px-6 lg:px-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="bg-black p-2.5 rounded-full shadow-sm border border-slate-800">
-                <Feather className="w-5 h-5 text-white" />
-            </div>
+            {/* Custom Feather Logo from provided image */}
+            <FeatherLogo className="w-8 h-8 text-[#002f24]" />
             <h1 className="text-xl font-bold text-slate-900 tracking-tight">Clarify</h1>
           </div>
           <div className="hidden sm:block">
@@ -101,9 +112,9 @@ const App: React.FC = () => {
         
         <div className="text-center mb-10">
           <h2 className="text-4xl sm:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight leading-[1.1]">
-            Make your words <br className="hidden sm:block"/>
+            Polish your words <br className="hidden sm:block"/>
             <span className="relative whitespace-nowrap">
-              <span className="relative z-10 text-slate-900">unforgettable.</span>
+              <span className="relative z-10 text-slate-900">to perfection.</span>
               <span className="absolute bottom-2 left-0 w-full h-3 bg-brand/50 -z-0 rotate-1"></span>
             </span>
           </h2>
@@ -113,7 +124,8 @@ const App: React.FC = () => {
         </div>
 
         {/* Input Card */}
-        <div className={`relative bg-white rounded-3xl shadow-xl shadow-slate-200/40 border border-slate-100 transition-all duration-500 group ${status === AppStatus.IDLE ? 'hover:shadow-2xl hover:shadow-brand/5 hover:border-brand/30' : ''}`}>
+        {/* 'animate-border-breathe' is now updated to be more subtle (brand-100) */}
+        <div className={`relative bg-white rounded-3xl shadow-xl shadow-slate-200/40 border border-slate-100 transition-all duration-500 group animate-border-breathe ${status === AppStatus.IDLE ? 'hover:shadow-2xl hover:shadow-brand/5' : ''}`}>
           
           {/* Scanning Animation Overlay */}
           {status === AppStatus.LOADING && (
@@ -215,8 +227,8 @@ const App: React.FC = () => {
 
       {/* Footer */}
       <footer className="relative z-10 py-10 text-center">
-        <p className="text-slate-300 text-sm font-semibold">
-            &copy; {new Date().getFullYear()} Clarify.
+        <p className="text-slate-400 text-sm font-medium">
+            Made with love by <span className="text-slate-900 font-bold decoration-brand decoration-2 underline underline-offset-2">Anurag</span>
         </p>
       </footer>
     </div>
